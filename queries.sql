@@ -6,3 +6,6 @@ SELECT transaction_data FROM money_tracker.transactions;
 -- Afficher uniquement les revenus
 SELECT * FROM money_tracker.transactions
 WHERE type = 'income';
+-- Afficher uniquement les dépenses
+SELECT * FROM money_tracker.transactions
+WHERE type = 'expense';
