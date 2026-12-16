@@ -46,3 +46,10 @@ VALUES
 (25.00, 'Taxi centre-ville', 'expense', '2026-12-15', 2);
 SELECT * FROM money_tracker.transactions;
 DESCRIBE money_tracker.transactions;
+-- Correction du montant du salaire d'octobre
+UPDATE money_tracker.transactions
+SET amount = 5500.00
+WHERE id = 5;
+SELECT * FROM money_tracker.transactions
+WHERE id = 5;
+DESCRIBE money_tracker.transactions;
