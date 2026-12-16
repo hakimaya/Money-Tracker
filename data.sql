@@ -44,12 +44,16 @@ VALUES
 (70.00, 'Restaurant', 'expense', '2026-12-12', 1),
 (550.00, 'Voyage weekend', 'expense', '2026-12-14', 6),
 (25.00, 'Taxi centre-ville', 'expense', '2026-12-15', 2);
+
 SELECT * FROM money_tracker.transactions;
 DESCRIBE money_tracker.transactions;
 -- Correction du montant du salaire d'octobre
 UPDATE money_tracker.transactions
 SET amount = 5500.00
-WHERE id = 5;
+WHERE id = 134;
+DELETE FROM money_tracker.transactions
+WHERE id = 164;
+SELECT COUNT(*) FROM money_tracker.transactions;
 SELECT * FROM money_tracker.transactions
-WHERE id = 5;
+WHERE id = 134;
 DESCRIBE money_tracker.transactions;
