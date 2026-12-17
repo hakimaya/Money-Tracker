@@ -36,3 +36,6 @@ ORDER BY amount DESC;
 -- Afficher les 5 transactions ayant les montants les plus élevés
 SELECT * FROM money_tracker.transactions
 ORDER BY amount DESC LIMIT 5;
+-- Afficher les 10 dernières transactions enregistrées selon leur ID
+SELECT * FROM money_tracker.transactions
+ORDER BY iD DESC LIMIT 10;
