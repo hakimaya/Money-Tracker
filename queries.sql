@@ -9,5 +9,6 @@ WHERE type = 'income';
 -- Afficher uniquement les dépenses
 SELECT * FROM money_tracker.transactions
 WHERE type = 'expense';
+-- Afficher les transactions dont le montant dépasse 500 DH
 SELECT * FROM money_tracker.transactions
 WHERE amount >= 500;
