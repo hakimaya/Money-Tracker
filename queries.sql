@@ -11,4 +11,7 @@ SELECT * FROM money_tracker.transactions
 WHERE type = 'expense';
 -- Afficher les transactions dont le montant dépasse 500 DH
 SELECT * FROM money_tracker.transactions
-WHERE amount >= 500;
+WHERE amount > 500;
+-- Afficher les transactions entre le 1er et le 30 novembre 2026
+SELECT * FROM money_tracker.transactions
+WHERE transaction_data BETWEEN '2026-11-01' AND '2026-11-30';
