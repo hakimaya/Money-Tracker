@@ -9,3 +9,5 @@ WHERE type = 'income';
 -- Afficher uniquement les dépenses
 SELECT * FROM money_tracker.transactions
 WHERE type = 'expense';
+SELECT * FROM money_tracker.transactions
+WHERE amount >= 500;
