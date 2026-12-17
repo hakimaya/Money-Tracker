@@ -27,3 +27,6 @@ ORDER BY transaction_data DESC;
 -- Trier les transactions de la plus ancienne à la plus récente
 SELECT * FROM money_tracker.transactions
 ORDER BY transaction_data;
+-- Trier les transactions par montant croissant
+SELECT * FROM money_tracker.transactions
+ORDER BY amount 
