@@ -33,3 +33,6 @@ ORDER BY amount;
 -- Trier les transactions par montant décroissant
 SELECT * FROM money_tracker.transactions
 ORDER BY amount DESC;
+-- Afficher les 5 transactions ayant les montants les plus élevés
+SELECT * FROM money_tracker.transactions
+ORDER BY amount DESC LIMIT 5;
