@@ -39,3 +39,9 @@ ORDER BY amount DESC LIMIT 5;
 -- Afficher les 10 dernières transactions enregistrées selon leur ID
 SELECT * FROM money_tracker.transactions
 ORDER BY iD DESC LIMIT 10;
+-- Calculer le total des revenus
+SELECT SUM(amount)
+AS total 
+FROM money_tracker.transactions
+WHERE type = 'income';
+
