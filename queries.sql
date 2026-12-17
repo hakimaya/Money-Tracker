@@ -55,3 +55,6 @@ SUM (CASE WHEN type = 'expense'THEN amount ELSE 0 END)
 SUM(CASE WHEN type = 'income'THEN amount ELSE 0 END)
 AS balance
 FROM money_tracker.transactions;
+-- Calculer le nombre total de transactions
+SELECT COUNT(*) AS total_transactions
+FROM money_tracker.transactions;
