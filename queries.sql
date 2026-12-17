@@ -58,3 +58,7 @@ FROM money_tracker.transactions;
 -- Calculer le nombre total de transactions
 SELECT COUNT(*) AS total_transactions
 FROM money_tracker.transactions;
+-- Calculer la moyenne des dépenses
+SELECT ROUND(AVG(amount), 2) AS average_expenses
+FROM money_tracker.transactions
+WHERE type = 'expense';
