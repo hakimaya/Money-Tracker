@@ -62,3 +62,7 @@ FROM money_tracker.transactions;
 SELECT ROUND(AVG(amount), 2) AS average_expenses
 FROM money_tracker.transactions
 WHERE type = 'expense';
+-- Trouver la dépense la plus élevée
+SELECT MAX(amount) AS max_expense
+FROM money_tracker.transactions
+WHERE type = 'expense';
