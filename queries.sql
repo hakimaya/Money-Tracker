@@ -18,3 +18,6 @@ WHERE transaction_data BETWEEN '2026-11-01' AND '2026-11-30';
 -- Afficher les transactions de la catégorie Transport
 SELECT * FROM money_tracker.transactions
 WHERE categoryid = 2;
+-- Rechercher les transactions contenant le mot "loyer" dans la description
+SELECT * FROM money_tracker.transactions
+WHERE description LIKE 'loyer%';
