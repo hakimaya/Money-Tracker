@@ -48,3 +48,10 @@ WHERE type = 'income';
 SELECT SUM(amount)
 AS total FROM money_tracker.transactions
 WHERE type = 'expense';
+-- Calculer le solde total
+SELECT 
+SUM (CASE WHEN type = 'expense'THEN amount ELSE 0 END)
+-
+SUM(CASE WHEN type = 'income'THEN amount ELSE 0 END)
+AS balance
+FROM money_tracker.transactions;
