@@ -29,4 +29,7 @@ SELECT * FROM money_tracker.transactions
 ORDER BY transaction_data;
 -- Trier les transactions par montant croissant
 SELECT * FROM money_tracker.transactions
-ORDER BY amount 
+ORDER BY amount;
+-- Trier les transactions par montant décroissant
+SELECT * FROM money_tracker.transactions
+ORDER BY amount DESC;
