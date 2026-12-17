@@ -24,3 +24,6 @@ WHERE description LIKE 'loyer%';
 -- Trier les transactions de la plus récente à la plus ancienne
 SELECT * FROM money_tracker.transactions
 ORDER BY transaction_data DESC;
+-- Trier les transactions de la plus ancienne à la plus récente
+SELECT * FROM money_tracker.transactions
+ORDER BY transaction_data;
