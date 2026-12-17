@@ -21,3 +21,6 @@ WHERE categoryid = 2;
 -- Rechercher les transactions contenant le mot "loyer" dans la description
 SELECT * FROM money_tracker.transactions
 WHERE description LIKE 'loyer%';
+-- Trier les transactions de la plus ancienne à la plus récente
+SELECT * FROM money_tracker.transactions
+ORDER BY transaction_data DESC;
