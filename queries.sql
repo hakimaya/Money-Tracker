@@ -44,4 +44,7 @@ SELECT SUM(amount)
 AS total 
 FROM money_tracker.transactions
 WHERE type = 'income';
-
+-- Calculer le total des dépenses
+SELECT SUM(amount)
+AS total FROM money_tracker.transactions
+WHERE type = 'expense';
