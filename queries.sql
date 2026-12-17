@@ -15,3 +15,6 @@ WHERE amount > 500;
 -- Afficher les transactions entre le 1er et le 30 novembre 2026
 SELECT * FROM money_tracker.transactions
 WHERE transaction_data BETWEEN '2026-11-01' AND '2026-11-30';
+-- Afficher les transactions de la catégorie Transport
+SELECT * FROM money_tracker.transactions
+WHERE categoryid = 2;
