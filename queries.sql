@@ -66,3 +66,12 @@ WHERE type = 'expense';
 SELECT MAX(amount) AS max_expense
 FROM money_tracker.transactions
 WHERE type = 'expense';
+-- Trouver la dépense la moins élevée
+SELECT MIN(amount) AS min_expense
+FROM money_tracker.transactions
+WHERE type = 'expense';
+-- Calculer le total des dépenses du mois de novembre 2026
+SELECT SUM(amount) AS monthly_expenses
+FROM money_tracker.transactions
+WHERE type = 'expense'
+AND transaction_data BETWEEN '2026-11-01' AND '2026-11-30';
