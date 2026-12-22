@@ -13,8 +13,11 @@ CREATE TABLE IF NOT EXISTS users(
 
 CREATE TABLE IF NOT EXISTS categories (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    name VARCHAR(65) NOT NULL UNIQUE,
-    description TEXT
+    name VARCHAR(65) NOT NULL,
+    description TEXT,
+    user_id INT NOT NULL,
+    FOREIGN KEY(user_id) REFERENCES users(id),
+    UNIQUE(name,user_id)
 );
 
 CREATE TABLE IF NOT EXISTS transactions (
