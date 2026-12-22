@@ -2,6 +2,15 @@ CREATE DATABASE IF NOT EXISTS money_tracker;
 
 USE money_tracker;
 
+
+CREATE TABLE IF NOT EXISTS users(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP 
+);
+
 CREATE TABLE IF NOT EXISTS categories (
     id INT PRIMARY KEY AUTO_INCREMENT,
     name VARCHAR(65) NOT NULL UNIQUE,
@@ -17,3 +26,4 @@ CREATE TABLE IF NOT EXISTS transactions (
     categoryid INT NOT NULL,
     FOREIGN KEY (categoryid) REFERENCES categories(id)
 );
+
