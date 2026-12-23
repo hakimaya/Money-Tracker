@@ -1,3 +1,13 @@
+<?php
+if($_SERVER['REQUEST_METHOD'] === 'POST')
+    {
+        $fullname = trim($_POST['full_name'] ?? '');
+        $email = trim($_POST['email'] ?? '');
+        $password = $_POST['password'] ?? '';
+    }
+
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -32,3 +42,5 @@
 
 </body>
 </html>
+
+$fullname = htmlspecialchars($POST['full_name']);
