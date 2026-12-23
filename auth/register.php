@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/database.php';
 if($_SERVER['REQUEST_METHOD'] === 'POST')
     {
         $fullname = trim($_POST['full_name'] ?? '');
@@ -7,6 +8,10 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
         if(empty($fullname) || empty($email) || empty($password))
             {
                 echo "veuillez inserer les trois champs demander";
+            }
+        else
+            {
+                $stm = $pdo->prepare("INSERT INTO users (full_name,email,password_hash) VALUES (:full_name,:email,:password)");
             }
     }
 
