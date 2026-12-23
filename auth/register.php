@@ -12,15 +12,19 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
         else
             {
                 $passwordHash = password_hash($password, PASSWORD_DEFAULT);
-                $stm = $pdo->prepare("INSERT INTO users (full_name,email,password_hash) VALUES (:full_name,:email,:password_hash)");
-                $stm->execute([
+                $data = [
                     'full_name' => $fullname,
                     'email' => $email,
                     'password_hash' => $passwordHash
-                ]);
+                ];
+                insertion($pdo,$data);
             }
     }
-
+function insertion($pdo,$data)
+{
+    $stm = $pdo->prepare("INSERT INTO users (full_name,email,password_hash) VALUES (:full_name,:email,:password_hash)");
+    $stm->execute($data);
+}
 ?>
 
 <!DOCTYPE html>
