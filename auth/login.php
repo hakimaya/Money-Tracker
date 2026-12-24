@@ -1,13 +1,26 @@
+<?php
+require_once __DIR__ . "/../config/database.php";
+if($_SERVER['REQUEST_METHOD'] === "POST")
+    {
+        $email = trim($_POST['email'] ?? '');
+        $password = $_POST['password'] ?? '';
+        if(empty($email) || empty($password))
+            {
+                echo "entrez les deux champs demander";
+            }
+    }
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscription - Money Tracker</title>
+    <title>Connexion - Money Tracker</title>
 </head>
 <body>
 
-    <h1>Créer un compte</h1>
+    <h1>Se connecter</h1>
 
     <form action="login.php" method="POST">
         <label for="email">Adresse email</label>
