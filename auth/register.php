@@ -12,15 +12,22 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
             }
         else
             {
-                $passwordHash = password_hash($password, PASSWORD_DEFAULT);
-                $data = [
-                    'full_name' => $fullname,
-                    'email' => $email,
-                    'password_hash' => $passwordHash
-                ];
-                $stm = $pdo->prepare("INSERT INTO users (full_name,email,password_hash) VALUES(:full_name,:email,:password_hash)");
-                $stm->execute($data);
-                echo $stm->rowCount() . "utilisateur";
+                if(filter_var($email,FILTER_VALIDATE_EMAIL))
+                    {
+                        $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+                        $data = [
+                            'full_name' => $fullname,
+                            'email' => $email,
+                            'password_hash' => $passwordHash
+                        ];
+                        $stm = $pdo->prepare("INSERT INTO users (full_name,email,password_hash) VALUES(:full_name,:email,:password_hash)");
+                        $stm->execute($data);
+                        echo $stm->rowCount() . "utilisateur";
+                    }
+                    else {
+                        echo "entrer un email valide";
+                    }
+                
             }
     }
 
