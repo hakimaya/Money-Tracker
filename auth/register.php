@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../config/database.php';
 if($_SERVER['REQUEST_METHOD'] === 'POST')
     {
+        echo "formulaire recue";
         $fullname = trim($_POST['full_name'] ?? '');
         $email = trim($_POST['email'] ?? '');
         $password = $_POST['password'] ?? '';
@@ -17,14 +18,12 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
                     'email' => $email,
                     'password_hash' => $passwordHash
                 ];
-                insertion($pdo,$data);
+                $stm = $pdo->prepare("INSERT INTO users (full_name,email,password_hash) VALUES(:full_name,:email,:password_hash)");
+                $stm->execute($data);
+                echo $stm->rowCount() . "utilisateur";
             }
     }
-function insertion($pdo,$data)
-{
-    $stm = $pdo->prepare("INSERT INTO users (full_name,email,password_hash) VALUES (:full_name,:email,:password_hash)");
-    $stm->execute($data);
-}
+
 ?>
 
 <!DOCTYPE html>
@@ -62,4 +61,3 @@ function insertion($pdo,$data)
 </body>
 </html>
 
-$fullname = htmlspecialchars($POST['full_name']);
