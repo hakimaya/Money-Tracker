@@ -8,6 +8,11 @@ if($_SERVER['REQUEST_METHOD'] === "POST")
             {
                 echo "entrez les deux champs demander";
             }
+        else
+            {
+                $stm = $pdo->prepare("SELECT email,id,password_hash FROM users WHERE email=:email");
+                $stm->execute(['email'] = $email);
+            }
     }
 ?>
 
