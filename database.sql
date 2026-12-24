@@ -17,16 +17,26 @@ CREATE TABLE IF NOT EXISTS categories (
     description TEXT,
     user_id INT NOT NULL,
     FOREIGN KEY(user_id) REFERENCES users(id),
-    UNIQUE(name,user_id)
+    UNIQUE(name,user_id),
+    UNIQUE(id,user_id)
 );
 
 CREATE TABLE IF NOT EXISTS transactions (
     id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    FOREIGN KEY(user_id) REFERENCES users(id),
     amount DECIMAL(8,2) NOT NULL CHECK (amount > 0),
     description TEXT NOT NULL,
     type ENUM('expense', 'income') NOT NULL,
-    transaction_data DATE NOT NULL,
-    categoryid INT NOT NULL,
-    FOREIGN KEY (categoryid) REFERENCES categories(id)
+    transaction_date DATE NOT NULL,
+    category_id INT NOT NULL,
+    FOREIGN KEY (category_id,user_id) REFERENCES categories(id,user_id)
 );
 
+
+
+SHOW TABLES;
+
+DESCRIBE users;
+DESCRIBE categories;
+DESCRIBE transactions;
