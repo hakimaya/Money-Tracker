@@ -11,7 +11,8 @@ if($_SERVER['REQUEST_METHOD'] === "POST")
         else
             {
                 $stm = $pdo->prepare("SELECT email,id,password_hash FROM users WHERE email=:email");
-                $stm->execute(['email'] = $email);
+                $stm->execute(['email' => $email]);
+                $user = $stm->fetch(PDO::FETCH_ASSOC);
             }
     }
 ?>
