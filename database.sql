@@ -37,6 +37,4 @@ CREATE TABLE IF NOT EXISTS transactions (
 
 SHOW TABLES;
 
-DESCRIBE users;
-DESCRIBE categories;
-DESCRIBE transactions;
+SELECT id,full_name,email FROM money_tracker.users;
