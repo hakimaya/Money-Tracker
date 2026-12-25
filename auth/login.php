@@ -1,4 +1,5 @@
 <?php
+session_start();
 require_once __DIR__ . "/../config/database.php";
 if($_SERVER['REQUEST_METHOD'] === "POST")
     {
@@ -15,7 +16,8 @@ if($_SERVER['REQUEST_METHOD'] === "POST")
                 $user = $stm->fetch(PDO::FETCH_ASSOC);
                 if(password_verify($password, $user['password_hash']) && $user)
                     {
-                        
+                        session_regenerate_id(true);
+                        $_SESSION['user_id'] = $use['id'];
                     }
                 else
                     {
