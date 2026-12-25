@@ -13,6 +13,14 @@ if($_SERVER['REQUEST_METHOD'] === "POST")
                 $stm = $pdo->prepare("SELECT email,id,password_hash FROM users WHERE email=:email");
                 $stm->execute(['email' => $email]);
                 $user = $stm->fetch(PDO::FETCH_ASSOC);
+                if(password_verify($password, $user['password_hash']) && $user)
+                    {
+                        
+                    }
+                else
+                    {
+                        echo "email ou mot de passe incorect.";
+                    }
             }
     }
 ?>
