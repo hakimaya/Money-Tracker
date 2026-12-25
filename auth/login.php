@@ -18,7 +18,7 @@ if($_SERVER['REQUEST_METHOD'] === "POST")
                     {
                         session_regenerate_id(true);
                         $_SESSION['user_id'] = $user['id'];
-                        header("location : ../dashboard.php");
+                        header("location: ../dashboard.php");
                         exit;
                     }
                 else
