@@ -32,7 +32,12 @@ if(!isset($_SESSION['user_id']))
                     Dashboard
                 </a>
 
-                <!-- Le bouton de déconnexion sera ajouté ici -->
+                <form action="auth/logout.php" method="POST">
+                    <button type="submit"
+                        class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl">
+                        Se déconnecter
+                    </button>
+                </form>
             </div>
 
         </nav>
