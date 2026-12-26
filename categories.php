@@ -38,6 +38,10 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
                 }
             }
     }
+    foreach($categories as $categorie)
+        {
+            echo "le nom " . $categorie['name'] . " est la description " . $categorie['description'];
+        }
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -112,6 +116,64 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
                 </button>
 
             </form>
+        </div>
+        <div class="bg-white rounded-3xl shadow-lg p-8 mt-8">
+
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">
+                Mes catégories
+            </h2>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+
+                    <thead class="bg-violet-50 text-violet-700">
+                        <tr>
+                            <th class="px-4 py-3">Nom</th>
+                            <th class="px-4 py-3">Description</th>
+                            <th class="px-4 py-3">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="divide-y divide-gray-100">
+
+                        <?php foreach($categories as $categorie) {?>
+
+                        <tr class="hover:bg-gray-50 transition">
+
+                            <td class="px-4 py-4 font-medium text-gray-900">
+                                <?php echo $categorie['name']; ?>
+                            </td>
+
+                            <td class="px-4 py-4 text-gray-500">
+                                <?php echo $categorie['description']; ?>
+                            </td>
+
+                            <td class="px-4 py-4">
+                                <div class="flex gap-3">
+
+                                    <button type="button"
+                                        class="bg-violet-100 text-violet-700 px-4 py-2
+                                            rounded-lg hover:bg-violet-200 cursor-pointer">
+                                        Modifier
+                                    </button>
+
+                                    <button type="button"
+                                        class="bg-red-100 text-red-600 px-4 py-2
+                                            rounded-lg hover:bg-red-200 cursor-pointer">
+                                        Supprimer
+                                    </button>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                        <?php }?>
+
+                    </tbody>
+
+                </table>
+            </div>
         </div>
 
     </main>
