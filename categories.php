@@ -22,6 +22,8 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
                     'description' => $description,
                     'user_id' => $_SESSION['user_id']
                     ]);
+                    header("location: categories.php");
+                    exit;
                 }
                 catch(PDOException $e)
                 {
