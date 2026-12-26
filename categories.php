@@ -16,11 +16,24 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
         $description = trim($_POST['description'] ?? '');
         if(!empty($name) && strlen($name) <= 65)
             {
-                $stm = $pdo->prepare("INSERT INTO categories (name,description,user_id) VALUES(:name,:description,:user_id)");
-                $stm->execute(['name'=>$name,
-                'description' => $description,
-                'user_id' => $_SESSION['user_id']
-                ]);
+                try{
+                    $stm = $pdo->prepare("INSERT INTO categories (name,description,user_id) VALUES(:name,:description,:user_id)");
+                    $stm->execute(['name'=>$name,
+                    'description' => $description,
+                    'user_id' => $_SESSION['user_id']
+                    ]);
+                }
+                catch(PDOException $e)
+                {
+                    if($e->errorInfo[1] == 1062)
+                        {
+                            echo "cette categorie existe deja";
+                        }
+                        else
+                            {
+                                echo "une erreur est servenue";
+                            }
+                }
             }
     }
 ?>
