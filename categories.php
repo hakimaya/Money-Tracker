@@ -11,3 +11,82 @@ if(!isset($_SESSION['user_id']))
     $stm->execute(['user_id' => $_SESSION['user_id']]);
     $categories = $stm->fetchAll(PDO::FETCH_ASSOC);
 ?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catégories - Money Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen bg-violet-50 p-6">
+
+    <main class="max-w-3xl mx-auto">
+
+        <a href="dashboard.php"
+           class="text-violet-600 hover:underline">
+            ← Retour au tableau de bord
+        </a>
+
+        <div class="bg-white rounded-3xl shadow-lg p-8 mt-6">
+
+            <h1 class="text-2xl font-bold text-gray-900">
+                Ajouter une catégorie
+            </h1>
+
+            <p class="text-gray-500 text-sm mt-2 mb-6">
+                Organisez vos revenus et vos dépenses.
+            </p>
+
+            <form action="categories.php" method="POST" class="space-y-5">
+
+                <div>
+                    <label for="name"
+                           class="block text-sm font-medium text-gray-700 mb-2">
+                        Nom de la catégorie
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Exemple : Transport"
+                        maxlength="65"
+                        required
+                        class="w-full px-4 py-3 border border-gray-200
+                               rounded-xl outline-none focus:border-violet-500
+                               focus:ring-4 focus:ring-violet-100 transition">
+                </div>
+
+                <div>
+                    <label for="description"
+                           class="block text-sm font-medium text-gray-700 mb-2">
+                        Description (facultative)
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="4"
+                        placeholder="Description de la catégorie..."
+                        class="w-full px-4 py-3 border border-gray-200
+                               rounded-xl outline-none focus:border-violet-500
+                               focus:ring-4 focus:ring-violet-100 transition"
+                    ></textarea>
+                </div>
+
+                <button type="submit"
+                        class="w-full bg-violet-600 hover:bg-violet-700
+                               text-white font-semibold py-3 rounded-xl
+                               transition cursor-pointer">
+                    + Ajouter la catégorie
+                </button>
+
+            </form>
+        </div>
+
+    </main>
+
+</body>
+</html>
