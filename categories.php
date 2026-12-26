@@ -10,6 +10,19 @@ if(!isset($_SESSION['user_id']))
     $stm = $pdo->prepare('SELECT id,name,description FROM categories WHERE user_id = :user_id');
     $stm->execute(['user_id' => $_SESSION['user_id']]);
     $categories = $stm->fetchAll(PDO::FETCH_ASSOC);
+if($_SERVER['REQUEST_METHOD'] === 'POST')
+    {
+        $name = trim($_POST['name'] ?? '');
+        $description = trim($_POST['description'] ?? '');
+        if(!empty($name) && strlen($name) <= 65)
+            {
+                $stm = $pdo->prepare("INSERT INTO categories (name,description,user_id) VALUES(:name,:description,:user_id)");
+                $stm->execute(['name'=>$name,
+                'description' => $description,
+                'user_id' => $_SESSION['user_id']
+                ]);
+            }
+    }
 ?>
 <!DOCTYPE html>
 <html lang="fr">
