@@ -17,11 +17,23 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
         if(!empty($name) && strlen($name) <= 65)
             {
                 try{
-                    $stm = $pdo->prepare("INSERT INTO categories (name,description,user_id) VALUES(:name,:description,:user_id)");
-                    $stm->execute(['name'=>$name,
-                    'description' => $description,
-                    'user_id' => $_SESSION['user_id']
-                    ]);
+                    if(!isset($_POST['category_id']))
+                        {
+                            $stm = $pdo->prepare("INSERT INTO categories (name,description,user_id) VALUES(:name,:description,:user_id)");
+                            $stm->execute(['name'=>$name,
+                            'description' => $description,
+                            'user_id' => $_SESSION['user_id'],
+                            ]);
+                        }
+                        else if(filter_var($_POST['category_id'], FILTER_VALIDATE_INT)&& $_POST['category_id'] > 0)
+                            {
+                                $stm = $pdo->prepare("UPDATE categories SET name = :name, description = :description WHERE id=:id AND user_id=:user_id");
+                                $stm->execute(['name'=>$name,
+                                'description' => $description,
+                                'user_id' => $_SESSION['user_id'],
+                                'id' =>$_POST['category_id']
+                                ]);
+                            }
                     header("location: categories.php");
                     exit;
                 }
