@@ -38,9 +38,20 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
                 }
             }
     }
-    foreach($categories as $categorie)
+    if(isset($_GET['edit']) && filter_var($_GET['edit'], FILTER_VALIDATE_INT) && $_GET['edit'] > 0)
         {
-            echo "le nom " . $categorie['name'] . " est la description " . $categorie['description'];
+            $categories_id = $_GET['edit'];
+            $stm = $pdo->prepare("SELECT id,name,description FROM categories WHERE id = :categories_id AND user_id = :user_id" );
+            $stm ->execute([
+                'categories_id'=>$categories_id,
+                'user_id' => $_SESSION['user_id']
+            ]);
+            $categorie  = $stm->fetch(PDO::FETCH_ASSOC);
+            if($categorie === false)
+                {
+                    header('location: categories.php');
+                    exit;
+                }
         }
 ?>
 <!DOCTYPE html>
@@ -151,7 +162,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
                             <td class="px-4 py-4">
                                 <div class="flex gap-3">
 
-                                    <button type="button"
+                                    <button type="button" href="categories.php?edit=<?= $categorie['id'] ?>"
                                         class="bg-violet-100 text-violet-700 px-4 py-2
                                             rounded-lg hover:bg-violet-200 cursor-pointer">
                                         Modifier
