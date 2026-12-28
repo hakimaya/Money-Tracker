@@ -12,6 +12,16 @@ if(!isset($_SESSION['user_id']))
     $categories = $stm->fetchAll(PDO::FETCH_ASSOC);
 if($_SERVER['REQUEST_METHOD'] === 'POST')
     {
+        if(isset($_POST['delete_id']) && filter_var($_POST['delete_id'],FILTER_VALIDATE_INT) && $_POST['delete_id'] > 0)
+            {
+                $stm = $pdo-> prepare('DELETE FROM categories WHERE id=:delete_id AND user_id=:user_id');
+                $stm->execute([
+                    'delete_id' => $_POST['delete_id'],
+                    'user_id' => $_SESSION['user_id']
+                ]);
+                header("location: categories.php");
+                exit;
+            }
         $name = trim($_POST['name'] ?? '');
         $description = trim($_POST['description'] ?? '');
         if(!empty($name) && strlen($name) <= 65)
@@ -202,13 +212,21 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
                                         Modifier
                                     </a>
 
-                                    <button type="button"
-                                        class="bg-red-100 text-red-600 px-4 py-2
-                                            rounded-lg hover:bg-red-200 cursor-pointer">
-                                        Supprimer
-                                    </button>
+                            <form method="POST" action="categories.php"
+                            onsubmit="return confirm('Confirmer la suppression ?')">
 
-                                </div>
+                            <input type="hidden" name="delete_id"
+                                value="<?= (int) $categorie['id'] ?>">
+
+                            <button type="submit"
+                                class="bg-red-100 text-red-600 px-4 py-2
+                                    rounded-lg hover:bg-red-200 cursor-pointer">
+                                Supprimer
+                            </button>
+
+                            </form>
+
+                            </div>
                             </td>
 
                         </tr>
